@@ -77,9 +77,9 @@ public class RecordController {
         Map<String, Long> byGear = all.stream()
                 .filter(r -> r.getFishingGear() != null && !r.getFishingGear().isBlank())
                 .collect(Collectors.groupingBy(FisheryRecord::getFishingGear, TreeMap::new, Collectors.counting()));
-        Map<String, Long> byActivity = all.stream()
-                .filter(r -> r.getFishingActivity() != null && !r.getFishingActivity().isBlank())
-                .collect(Collectors.groupingBy(FisheryRecord::getFishingActivity, TreeMap::new, Collectors.counting()));
+        Map<String, Long> byIncomeBasis = all.stream()
+                .filter(r -> r.getBasisOfIncome() != null && !r.getBasisOfIncome().isBlank())
+                .collect(Collectors.groupingBy(FisheryRecord::getBasisOfIncome, TreeMap::new, Collectors.counting()));
 
         Map<String, Object> out = new LinkedHashMap<>();
         out.put("totalFisherfolk", all.size());
@@ -87,7 +87,7 @@ public class RecordController {
         out.put("expiredPermits", expired);
         out.put("registeredBoats", boats);
         out.put("byGear", byGear);
-        out.put("byActivity", byActivity);
+        out.put("byIncomeBasis", byIncomeBasis);
         return out;
     }
 }
