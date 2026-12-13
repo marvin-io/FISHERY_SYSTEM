@@ -64,7 +64,7 @@ export default function Dashboard() {
             </section>
             <div className="row g-3 mt-1">
               <div className="col-md-6"><Breakdown title="Fishing gear" data={stats.byGear} empty="No gear recorded yet. Add a record to see it here." /></div>
-              <div className="col-md-6"><Breakdown title="Fishing activity" data={stats.byActivity} empty="No activity recorded yet. Add a record to see it here." /></div>
+              <div className="col-md-6"><Breakdown title="Basis of income" data={stats.byIncomeBasis} empty="No income basis recorded yet. Add a record to see it here." /></div>
             </div>
           </>
         )}
