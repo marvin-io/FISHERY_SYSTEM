@@ -1,12 +1,11 @@
 import { Navigate, Route, Routes, NavLink, useNavigate } from 'react-router-dom'
-import { useState } from 'react'
 import Login from './pages/Login.jsx'
 import Dashboard from './pages/Dashboard.jsx'
 import Records from './pages/Records.jsx'
 import RecordForm from './pages/RecordForm.jsx'
 import ViewRecord from './pages/ViewRecord.jsx'
 import Account from './pages/Account.jsx'
-import { Bangka, IconMenu, IconX, IconUser, IconLogout, IconHome, IconList, IconPlus, IconSettings } from './components/Graphics.jsx'
+import { Bangka, IconUser, IconLogout, IconHome, IconList, IconPlus, IconSettings } from './components/Graphics.jsx'
 import { SITE, ROLE_LABEL } from './config.js'
 
 export const getUser = () => {
@@ -20,7 +19,6 @@ function Protected({ children }) {
 function Layout({ children, bare = false }) {
   const navigate = useNavigate()
   const user = getUser()
-  const [sidebarOpen, setSidebarOpen] = useState(false)
 
   const logout = () => {
     localStorage.clear()
@@ -32,62 +30,32 @@ function Layout({ children, bare = false }) {
     navigate('/login')
   }
 
-  const closeSidebar = () => setSidebarOpen(false)
 
   return (
     <div className="app-shell">
-      {/* Mobile top bar */}
-      <header className="mobile-topbar no-print">
-        <button className="icon-btn" onClick={() => setSidebarOpen(true)} aria-label="Open menu">
-          <IconMenu size={22} />
-        </button>
-        <NavLink to="/" className="brand" onClick={closeSidebar}>
-          <Bangka size={32} />
-          <span>
-            <span className="brand-name">{SITE.short}</span>
-            <span className="brand-place">{SITE.place}</span>
-          </span>
-        </NavLink>
-        <div className="mobile-user">
-          <strong>{user?.username}</strong>
-        </div>
-      </header>
-
-      {/* Overlay for mobile */}
-      {sidebarOpen && <div className="sidebar-overlay no-print" onClick={closeSidebar} />}
-
       {/* Left sidebar */}
-      <aside className={`sidebar no-print ${sidebarOpen ? 'open' : ''}`}>
+      <aside className="sidebar no-print">
         <div className="sidebar-head">
-          <NavLink to="/" className="brand" onClick={closeSidebar}>
+          <NavLink to="/" className="brand">
             <Bangka size={36} />
             <span>
               <span className="brand-name">{SITE.short}</span>
               <span className="brand-place">{SITE.place}</span>
             </span>
           </NavLink>
-          <button
-            type="button"
-            className="icon-btn sidebar-close"
-            onClick={(e) => { e.preventDefault(); e.stopPropagation(); closeSidebar() }}
-            aria-label="Close menu"
-            title="Close menu"
-          >
-            <IconX size={20} />
-          </button>
         </div>
 
         <nav className="sidebar-nav" aria-label="Main">
-          <NavLink to="/" end onClick={closeSidebar}>
+          <NavLink to="/" end>
             <IconHome size={18} /> Dashboard
           </NavLink>
-          <NavLink to="/records/new" onClick={closeSidebar}>
+          <NavLink to="/records/new">
             <IconPlus size={18} /> Add record
           </NavLink>
-          <NavLink to="/records" end onClick={closeSidebar}>
+          <NavLink to="/records" end>
             <IconList size={18} /> Records
           </NavLink>
-          <NavLink to="/account" onClick={closeSidebar}>
+          <NavLink to="/account">
             <IconSettings size={18} /> My account
           </NavLink>
         </nav>
