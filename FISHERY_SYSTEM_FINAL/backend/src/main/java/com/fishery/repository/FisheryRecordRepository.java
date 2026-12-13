@@ -17,8 +17,13 @@ public interface FisheryRecordRepository extends JpaRepository<FisheryRecord, Lo
            OR LOWER(r.permitNumber)       LIKE LOWER(CONCAT('%', :q, '%'))
            OR LOWER(r.boatName)           LIKE LOWER(CONCAT('%', :q, '%'))
            OR LOWER(r.boatRegistrationNo) LIKE LOWER(CONCAT('%', :q, '%'))
+           OR LOWER(r.street)            LIKE LOWER(CONCAT('%', :q, '%'))
+           OR LOWER(r.municipality)      LIKE LOWER(CONCAT('%', :q, '%'))
+           OR LOWER(r.province)          LIKE LOWER(CONCAT('%', :q, '%'))
+           OR LOWER(r.address)           LIKE LOWER(CONCAT('%', :q, '%'))
+           OR LOWER(r.enginePower)       LIKE LOWER(CONCAT('%', :q, '%'))
+           OR LOWER(r.basisOfIncome)     LIKE LOWER(CONCAT('%', :q, '%'))
            OR LOWER(r.fishingGear)        LIKE LOWER(CONCAT('%', :q, '%'))
-           OR LOWER(r.fishingActivity)    LIKE LOWER(CONCAT('%', :q, '%'))
         """)
     List<FisheryRecord> search(@Param("q") String q, Sort sort);
 }
