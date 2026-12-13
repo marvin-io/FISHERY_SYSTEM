@@ -7,7 +7,10 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
-/** Creates two demo accounts the first time the app starts. Change/remove them for production. */
+/**
+ * Creates two demo accounts the first time the app starts. Change/remove them
+ * for production.
+ */
 @Configuration
 public class DataSeeder {
 
