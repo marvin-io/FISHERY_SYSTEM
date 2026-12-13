@@ -5,11 +5,6 @@ import PhotoCollage from '../components/PhotoCollage.jsx'
 import { Bangka, Waves, IconEye, IconEyeOff } from '../components/Graphics.jsx'
 import { SITE } from '../config.js'
 
-const DEMO_ACCOUNTS = [
-  { username: 'admin', password: 'admin123', label: 'Fishery Personnel (admin)' },
-  { username: 'staff', password: 'staff123', label: 'Authorized Staff (staff)' },
-]
-
 export default function Login() {
   const [mode, setMode] = useState('login') // 'login' | 'register'
   const [form, setForm] = useState({ username: '', password: '', fullName: '', confirm: '' })
@@ -68,13 +63,6 @@ export default function Login() {
     } finally {
       setLoading(false)
     }
-  }
-
-  const switchTo = (account) => {
-    setMode('login')
-    setForm({ username: account.username, password: account.password, fullName: '', confirm: '' })
-    setError('')
-    setShowPassword(false)
   }
 
   return (
@@ -200,26 +188,6 @@ export default function Login() {
             )}
           </div>
 
-          {mode === 'login' && (
-            <div className="switch-account">
-              <div className="switch-label">Switch account (demo)</div>
-              <div className="switch-buttons">
-                {DEMO_ACCOUNTS.map((acc) => (
-                  <button
-                    key={acc.username}
-                    type="button"
-                    className={`btn btn-sm btn-outline-secondary ${form.username === acc.username ? 'active-account' : ''}`}
-                    onClick={() => switchTo(acc)}
-                  >
-                    {acc.label}
-                  </button>
-                ))}
-              </div>
-              <p className="demo-note">
-                Click an account above to fill the form, then press Log in.
-              </p>
-            </div>
-          )}
         </div>
       </section>
     </div>
