@@ -382,11 +382,12 @@ h1, h2, h3, h4, h5 {
 }
 
 .sidebar-actions .btn-outline-secondary {
-  --bs-btn-color: #cfe9ea;
+  --bs-btn-color: #fff;
+  --bs-btn-bg: transparent;
   --bs-btn-border-color: #5b95a1;
-  --bs-btn-hover-bg: rgba(255,255,255,.1);
-  --bs-btn-hover-color: #fff;
-  --bs-btn-hover-border-color: #a9d8d9;
+  --bs-btn-hover-bg: #fff;
+  --bs-btn-hover-color: var(--deep);
+  --bs-btn-hover-border-color: #fff;
   width: 100%;
   justify-content: center;
 }
